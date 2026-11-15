@@ -1,0 +1,2 @@
+import { Icon } from "./components/icons";
+export default function NotFound() { return <main id="main" className="not-found"><div className="container"><span className="eyebrow">404 / A SMALL DETOUR</span><h1>This page took<br />a different turn.</h1><p>Let’s get you back to something useful.</p><a className="button button-blue" href="/">Back to WackeyTech <Icon name="arrow" size={19} /></a></div></main>; }

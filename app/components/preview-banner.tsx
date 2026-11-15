@@ -1,0 +1,3 @@
+"use client";
+import { useState } from "react";
+export function PreviewBanner(){const [error,setError]=useState("");async function close(){const result=await fetch("/api/admin/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({enabled:false})});if(result.ok)location.reload();else setError("Please sign in again to exit preview.");}return <div className="draft-preview-banner"><span>PRIVATE DRAFT PREVIEW — visitors see the published version.</span><a href="/admin/website">Back to editor</a><button onClick={close}>Exit preview</button>{error?<span role="alert">{error}</span>:null}</div>;}
