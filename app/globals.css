@@ -25,3 +25,10 @@
 }
 @media(max-width:360px){.container{width:calc(100% - 32px)}.hero-copy h1{font-size:56px;letter-spacing:-3px}.hero-actions{gap:15px}.hero-actions .button{font-size:10px;padding:13px 12px;gap:12px}.hero-work-link{font-size:10px}.hero-visual{height:355px}.browser-art,.browser-shadow{height:210px}.browser-body{height:184px}.browser-copy h2{font-size:25px}.sculpture{transform:rotate(-8deg) scale(.56);top:50px}.code-card{width:227px;bottom:35px}.canvas-stamp{font-size:6px;bottom:72px}.service-title h3{font-size:17px}.service-row{gap:9px;grid-template-columns:12px 32px 1fr 28px}.service-icon{width:32px;height:34px}.service-title>span{font-size:6px}.solar-preview{padding:30px 20px 40px}.solar-banner h3{font-size:22px}.solar-panel{width:56px;height:85px}.solar-large .solar-banner h3{font-size:22px}.solar-large .solar-panel{width:56px;height:85px}.footer-links{gap:18px}.footer-links a{font-size:11px}.cta-section h2{font-size:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Homepage: one short ambient entrance instead of a continuously animated backdrop. */
+.studio-home .immersive-hero .trace-travel,
+.studio-home .immersive-hero .hero-halo { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-home .immersive-hero .circuit-field { animation: studio-home-entrance 600ms ease-out both; }
+}
+@keyframes studio-home-entrance { from { opacity: .65; } to { opacity: 1; } }
