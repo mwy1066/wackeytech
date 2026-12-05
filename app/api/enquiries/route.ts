@@ -27,10 +27,16 @@ export async function POST(request: Request) {
   if (!parsed.success) return json({ error: parsed.error.issues[0]?.message || "Please check your enquiry details." }, 400);
   try {
     let allowedServices = ["web-development", "full-stack-development", "seo", "social-media-marketing"];
+    if (process.env.WACKEYTECH_STAGING === "1") {
+      if (parsed.data.services.some(service => !allowedServices.includes(service))) {
+        return json({ error: "Please choose a service offered on this website." }, 400);
+      }
+      return json({ reference: `DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`, preview: true });
+    }
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
       const response = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/wt_published?id=eq.site&select=body`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }, cache: "no-store" });
       if (!response.ok) return json({ error: "We couldn’t check the available services. Please try again shortly." }, 503);
-      const rows = await response.json();
+      const rows = await response.json() as Array<{body:{services:Array<{slug:string}>}}>;
       if (rows[0]) allowedServices = rows[0].body.services.map((service: { slug: string }) => service.slug);
     }
     if (parsed.data.services.some(service => !allowedServices.includes(service))) return json({ error: "Please choose a service offered on this website." }, 400);

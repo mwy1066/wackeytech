@@ -4,11 +4,13 @@ import { cookies } from "next/headers";
 import { publicDatabase, requireAdmin } from "./admin/supabase";
 import { contentSchema, defaultContent } from "./admin/content-model";
 export const getPublishedSiteContent = cache(async () => {
+ if (process.env.WACKEYTECH_STAGING === "1") return defaultContent;
  const {data,error} = await publicDatabase().from("wt_published").select("body").eq("id","site").maybeSingle();
  if(error) throw new Error("Website content is temporarily unavailable.");
  return data ? contentSchema.parse(data.body) : defaultContent;
 });
 export const getSiteContent = cache(async () => {
+ if (process.env.WACKEYTECH_STAGING === "1") return defaultContent;
  if ((await cookies()).get("wt-draft-preview")?.value === "1") {
   let access;try{access=await requireAdmin();}catch{return getPublishedSiteContent();}
   const {db}=access;
