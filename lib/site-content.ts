@@ -4,9 +4,16 @@ import { cookies } from "next/headers";
 import { publicDatabase, requireAdmin } from "./admin/supabase";
 import { contentSchema, defaultContent } from "./admin/content-model";
 export const getPublishedSiteContent = cache(async () => {
- const {data,error} = await publicDatabase().from("wt_published").select("body").eq("id","site").maybeSingle();
- if(error) throw new Error("Website content is temporarily unavailable.");
- return data ? contentSchema.parse(data.body) : defaultContent;
+ // Keep the portfolio reviewable when its preview database is not available.
+ // Production and authenticated draft reads keep their existing behavior.
+ try {
+  const {data,error} = await publicDatabase().from("wt_published").select("body").eq("id","site").maybeSingle();
+  if(error) throw new Error("Website content is temporarily unavailable.");
+  return data ? contentSchema.parse(data.body) : defaultContent;
+ } catch (error) {
+  if (process.env.VERCEL_ENV === "preview" || process.env.WACKEYTECH_STAGING === "1") return defaultContent;
+  throw error;
+ }
 });
 export const getSiteContent = cache(async () => {
  if ((await cookies()).get("wt-draft-preview")?.value === "1") {
